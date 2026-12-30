@@ -1,0 +1,4 @@
+.install/
+__pycache__/
+*.wav
+*.pcm
