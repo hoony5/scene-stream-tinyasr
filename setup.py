@@ -13,6 +13,9 @@ import shutil
 import subprocess
 import sys
 import tempfile
+import time
+import urllib.request
+import urllib.parse
 import wave
 
 HERE = Path(__file__).resolve().parent
@@ -33,11 +36,31 @@ def checked(p, spec):
     if p.is_symlink() or not p.is_file() or p.stat().st_size != spec["bytes"] or digest(p) != spec["sha256"]:
         raise ValueError("artifact mismatch: "+spec["path"])
 
+class HTTPSRedirect(urllib.request.HTTPRedirectHandler):
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        if urllib.parse.urlparse(newurl).scheme != "https":
+            raise ValueError("non-HTTPS redirect rejected")
+        return super().redirect_request(req,fp,code,msg,headers,newurl)
+
+def python_download(p,spec):
+    if urllib.parse.urlparse(spec["url"]).scheme!="https": raise ValueError("HTTPS required")
+    opener=urllib.request.build_opener(HTTPSRedirect())
+    deadline=time.monotonic()+180
+    total=0
+    with opener.open(spec["url"],timeout=30) as stream,p.open("xb") as out:
+        while chunk:=stream.read(65536):
+            total+=len(chunk)
+            if total>spec["bytes"] or time.monotonic()>deadline: raise ValueError("download exceeds size or time limit")
+            out.write(chunk)
+
 def download(root,spec):
     p=root/spec["path"]; p.parent.mkdir(parents=True,exist_ok=True)
-    subprocess.run(["curl","--fail","--silent","--show-error","--location","--proto","=https",
-                    "--proto-redir","=https","--max-time","180","--max-filesize",str(spec["bytes"]),
-                    "--output",str(p),spec["url"]],check=True,timeout=190)
+    if shutil.which("curl"):
+        subprocess.run(["curl","--fail","--silent","--show-error","--location","--proto","=https",
+                        "--proto-redir","=https","--max-time","180","--max-filesize",str(spec["bytes"]),
+                        "--output",str(p),spec["url"]],check=True,timeout=190)
+    else:
+        python_download(p,spec)
     checked(p,spec)
     if "unpacked" in spec:
         u=spec["unpacked"]; out=root/u["path"]; count=0
@@ -74,6 +97,7 @@ def install(root,allow_download):
     if root.exists() or root.is_symlink(): return verify(root)
     if not allow_download: raise ValueError("missing installation; use --download explicitly")
     if platform.system() not in ("Darwin","Linux","Windows"): raise ValueError("unsupported OS")
+    if root.is_relative_to(HERE/"worker"): raise ValueError("install root cannot be inside worker source")
     root.parent.mkdir(parents=True,exist_ok=True)
     # New, private sibling staging directory. No overwriting existing installations.
     lock=root.parent/(root.name+".install-lock")
@@ -86,7 +110,7 @@ def install(root,allow_download):
                 with ThreadPoolExecutor(max_workers=6) as pool:
                     list(pool.map(lambda s:download(stage,s),artifact_specs()))
                 shutil.copytree(HERE/"worker",stage/"worker",ignore=shutil.ignore_patterns("target"))
-                subprocess.run(["cargo","build","--release","--locked","--offline","--manifest-path",str(stage/"worker/Cargo.toml")],
+                subprocess.run(["cargo","build","--release","--locked","--offline","--manifest-path",str(stage/"worker/Cargo.toml"),"--target-dir",str(stage/"worker/target")],
                                check=True,timeout=600)
                 (stage/"bin").mkdir()
                 shutil.copy2(stage/"worker/target/release"/EXE,stage/"bin"/EXE)
