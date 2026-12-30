@@ -65,5 +65,6 @@ Windows에서는 `python` 및 `scene-stream.exe` 경로를 사용합니다. 테�
 
 - 워커와 설치 스크립트: GPL-3.0-or-later, [LICENSE](LICENSE).
 - TinyASR 소스: [고정 커밋](https://github.com/dkaraush/tinyasr/tree/39021c5372df3d311c9968583c60331e03ab097b), GPL-3.0-or-later.
-- 한국어 모델과 VAD: [고정 모델 저장소](https://huggingface.co/TelegramMessenger/TinyASR/tree/7a22af6ecb5b28aab96afb92be6b528b079a4d7d), 모델 카드 GPL-3.0. 원문은 설치 후 model-notices에 보존합니다. 구성 요소의 개별 권리까지 이 문서로 확정하지 않습니다.
+- 한국어 ASR 모델: [고정 모델 저장소](https://huggingface.co/TelegramMessenger/TinyASR/tree/7a22af6ecb5b28aab96afb92be6b528b079a4d7d), 모델 카드 GPL-3.0. 원문은 설치 후 model-notices에 보존합니다.
+- Silero VAD: **MIT**, 공식 v6.3 ONNX와 기존 압축 해제 모델의 SHA-256 및 바이트 일치 확인. [MIT 원문](LICENSES/Silero-VAD-MIT.txt) · [출처와 라이선스 검증](docs/vad-license.ko.md). 기존 모델 저장소의 GPL 고지와 구분하여 MIT 고지를 보관하며, 별도 배포물을 구성할 경우 함께 포함합니다. 구성 요소별 법률적 결론을 의미하지 않습니다.
 - [핀 및 해시](artifacts.json). 가중치 및 빌드 바이너리 재배포 없음. 별도 프로세스 경계는 라이선스 법률 자문을 대체하지 않습니다.

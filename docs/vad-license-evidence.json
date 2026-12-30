@@ -1,0 +1,41 @@
+{
+  "reviewed_on": "2026-12-30",
+  "component": "Silero VAD ONNX",
+  "source_repository": "https://github.com/snakers4/silero-vad",
+  "source_commit": "57053ec6ef95ab4704d380e3ff5b98c2f093586c",
+  "release_tag": "v6.3",
+  "release_tag_commit": "63d4a2a7bfce8cd9bb39ed8fa0afcb5236d73e01",
+  "source_path": "src/silero_vad/data/silero_vad.onnx",
+  "source_git_blob_sha1": "f3aa68d990e039c19832edc9c04f79e473bf71b3",
+  "tinyasr_source_commit": "39021c5372df3d311c9968583c60331e03ab097b",
+  "tinyasr_model_commit": "7a22af6ecb5b28aab96afb92be6b528b079a4d7d",
+  "artifact": {
+    "path": "models/silero_vad.onnx.gz",
+    "url": "https://huggingface.co/TelegramMessenger/TinyASR/resolve/7a22af6ecb5b28aab96afb92be6b528b079a4d7d/models/silero_vad.onnx.gz",
+    "bytes": 1936861,
+    "sha256": "4f4fd094f7d05a852d037c5c190c91fd2c0b87047f4f788da63ad7322e7fbc13",
+    "unpacked": {
+      "path": "models/silero_vad.onnx",
+      "url": null,
+      "bytes": 2204103,
+      "sha256": "f6f4407b41e05e277e7f5cfd9b9ae957b1dfe763c6076a934734c0b448e09b31"
+    }
+  },
+  "byte_identity_verified": true,
+  "license": {
+    "spdx": "MIT",
+    "copyright": "2020-present Silero Team",
+    "path": "LICENSES/Silero-VAD-MIT.txt",
+    "size_bytes": 1075,
+    "sha256": "2e63e9a38b6e8fc0c7bc37ce174caca1862870856c6daf5697cfb785e925520b",
+    "upstream_license_git_blob_sha1": "0bf5e90cac691b999d4a35044f97167d7bbbf0b9",
+    "upstream_url": "https://github.com/snakers4/silero-vad/blob/57053ec6ef95ab4704d380e3ff5b98c2f093586c/LICENSE"
+  },
+  "attribution_evidence": [
+    "Pinned TinyASR source README explicitly identifies Silero VAD (MIT).",
+    "Silero commit LICENSE and README body identify MIT; README badge alt text still says CC BY-NC 4.0 although image and link say MIT.",
+    "Silero maintainer answered MIT for the earlier v6.2.3 ONNX artifact in discussion #817 (corroboration, not a separate statement about v6.3)."
+  ],
+  "discussion_url": "https://github.com/snakers4/silero-vad/discussions/817",
+  "scope": "Upstream source provenance and published license identification only; no legal opinion, model redistribution, installer changes, or Apache/GPL combined-work determination."
+}
