@@ -1,0 +1,238 @@
+{
+  "date": "2026-12-30",
+  "tested_companion_commit": "3cd192d0e4e88f89d64cf63d2123534116d6f29c",
+  "source_commit": "39021c5372df3d311c9968583c60331e03ab097b",
+  "model_commit": "7a22af6ecb5b28aab96afb92be6b528b079a4d7d",
+  "download_bytes": 40566940,
+  "pinned_download_files": 27,
+  "threads": 2,
+  "beam": 4,
+  "measurement": "One smoke per OS; separate six clean synthetic utterances on Windows and Debian WSL2 only; elapsed_ms includes Python process, installed artifact integrity hashing, WAV handling, worker/model load and transcription; not core runtime; no actual microphone. No raw audio distributed.",
+  "core_executable_sha256": {
+    "windows": "4f628555dadf4a15126618039bbd1f02e9f739f763833afaa1e77d0a71f53608",
+    "linux": "689d295ef034515f52a11b2b014d899dbc2f6ccda8989aa977d3b922c0b8c841",
+    "mac": "316f7eb3e6b8c28cc8e96e0fa02ba88598984ebcd5b12f3b363707e7440c5fcb"
+  },
+  "results": [
+    {
+      "system": "Darwin",
+      "machine": "arm64",
+      "python": "3.12.4",
+      "receipt": {
+        "identity": {
+          "manifest_sha256": "fcb3e41ffd5ad325362866ba3136f3c84d8f4871fbe0aeb045a8b8ce76ff91ea",
+          "worker": {
+            "Cargo.toml": "1f0a70e854458ad316c8e864c8eb3f7254ecf78a41cbdeca218f227b10d8c024",
+            "Cargo.lock": "fe790d1b52d8fbdb1a8be47bdad2d7868ef2eb1c50095c6306f14a270eb944fb",
+            "src/main.rs": "233bda97f23162e0355eea7929cf0f15ee1056eda084f6d651ef0e6191cdb068"
+          },
+          "platform": "Darwin",
+          "machine": "arm64"
+        },
+        "executable": {
+          "path": "bin/scene-tinyasr-worker",
+          "bytes": 1312624,
+          "sha256": "0fd74ffae4ef0f86af1c79c348353a883f3a689812e38ab1ccfa60b6f9f1c5c7"
+        }
+      },
+      "smoke": {
+        "fixture_sha256": "a2efff284671ce62775136fcb21e4ce2c37370e847743e93c4474c967d917afd",
+        "expected": "화면 상태 알려줘",
+        "text": "화면 상태 알려줘.",
+        "cer": 0,
+        "elapsed_ms": 1248.32,
+        "core": "verified",
+        "session_closed": true,
+        "model_calls": 0,
+        "negative_checks": {
+          "odd_pcm": "rejected",
+          "missing_without_download": "rejected",
+          "wrong_wav_rate": "rejected",
+          "corrupted_artifact_hash": "rejected"
+        }
+      },
+      "environment": "macOS ARM64",
+      "download": "curl HTTPS"
+    },
+    {
+      "system": "Linux",
+      "machine": "x86_64",
+      "python": "3.13.5",
+      "receipt": {
+        "identity": {
+          "manifest_sha256": "fcb3e41ffd5ad325362866ba3136f3c84d8f4871fbe0aeb045a8b8ce76ff91ea",
+          "worker": {
+            "Cargo.toml": "1f0a70e854458ad316c8e864c8eb3f7254ecf78a41cbdeca218f227b10d8c024",
+            "Cargo.lock": "fe790d1b52d8fbdb1a8be47bdad2d7868ef2eb1c50095c6306f14a270eb944fb",
+            "src/main.rs": "233bda97f23162e0355eea7929cf0f15ee1056eda084f6d651ef0e6191cdb068"
+          },
+          "platform": "Linux",
+          "machine": "x86_64"
+        },
+        "executable": {
+          "path": "bin/scene-tinyasr-worker",
+          "bytes": 1695904,
+          "sha256": "2248f4739e7dd3aeb708f44d17e7f9ccdbdb281547ecc1e44c0e58abba2058df"
+        }
+      },
+      "smoke": {
+        "fixture_sha256": "a2efff284671ce62775136fcb21e4ce2c37370e847743e93c4474c967d917afd",
+        "expected": "화면 상태 알려줘",
+        "text": "화면 상태 알려줘.",
+        "cer": 0,
+        "elapsed_ms": 595.66,
+        "core": "verified",
+        "session_closed": true,
+        "model_calls": 0,
+        "negative_checks": {
+          "odd_pcm": "rejected",
+          "missing_without_download": "rejected",
+          "wrong_wav_rate": "rejected",
+          "corrupted_artifact_hash": "rejected"
+        }
+      },
+      "clean_dataset": {
+        "cases": [
+          {
+            "case": "1-clean",
+            "pcm_sha256": "a5ac49916acae82f98205115e78d1999ae91ccd7d847577ee5e362dc7005843f",
+            "errors": 0,
+            "reference_chars": 13,
+            "elapsed_ms": 600.02
+          },
+          {
+            "case": "2-clean",
+            "pcm_sha256": "bccf2e67e857b655f9af20f2bae7055a92e80509f7fe19d2e566ce75345619b0",
+            "errors": 0,
+            "reference_chars": 14,
+            "elapsed_ms": 558.81
+          },
+          {
+            "case": "3-clean",
+            "pcm_sha256": "8f10281b024c348308e22b3893e108e272344f48d8401691661abcbe33ca38d6",
+            "errors": 0,
+            "reference_chars": 12,
+            "elapsed_ms": 559.6
+          },
+          {
+            "case": "4-clean",
+            "pcm_sha256": "7fbbee0e36e04a96e813be28577800029f3930a4430ffefb74e5334eba0ecd77",
+            "errors": 0,
+            "reference_chars": 22,
+            "elapsed_ms": 780.9
+          },
+          {
+            "case": "5-clean",
+            "pcm_sha256": "f49fc324825755acea27a92c491a44e47c7d4158140c48ec54fa34f58bc3ca4b",
+            "errors": 0,
+            "reference_chars": 43,
+            "elapsed_ms": 925.62
+          },
+          {
+            "case": "6-clean",
+            "pcm_sha256": "25f128a9646f13fc8fdd978ffb0009c44e4faa8ddf50e08fe1f0ed6320cfdb06",
+            "errors": 0,
+            "reference_chars": 11,
+            "elapsed_ms": 561.15
+          }
+        ],
+        "errors": 0,
+        "reference_chars": 115,
+        "cer": 0,
+        "median_ms": 580.585
+      },
+      "environment": "Debian Linux x86_64 WSL2",
+      "download": "Python HTTPS fallback (curl absent)"
+    },
+    {
+      "system": "Windows",
+      "machine": "AMD64",
+      "python": "3.14.7",
+      "receipt": {
+        "identity": {
+          "manifest_sha256": "ea65ba1fb26adfc4c657b19fb3d7e41fb802cb5c9cd393543e5c1358ea70a3cd",
+          "worker": {
+            "Cargo.toml": "36ef2a081f017a298a05e4fe2a08358c9c8291cf0db1d5ee4f4469b7e6f580de",
+            "Cargo.lock": "aeda3e77b644df54a397c97b7415d8e86c73dd24ebadb246c3fb4d99af35054a",
+            "src/main.rs": "984c222c22eebfa2cd84b88d57084c7d9c7233adcf9bd6ac1362ffa70be2128d"
+          },
+          "platform": "Windows",
+          "machine": "AMD64"
+        },
+        "executable": {
+          "path": "bin/scene-tinyasr-worker.exe",
+          "bytes": 1362944,
+          "sha256": "d40598830b7648e8d7775c30d5e514b964d04adb65aab7e78946dfac450b388a"
+        }
+      },
+      "smoke": {
+        "fixture_sha256": "a2efff284671ce62775136fcb21e4ce2c37370e847743e93c4474c967d917afd",
+        "expected": "화면 상태 알려줘",
+        "text": "화면 상태 알려줘.",
+        "cer": 0,
+        "elapsed_ms": 2562.68,
+        "core": "verified",
+        "session_closed": true,
+        "model_calls": 0,
+        "negative_checks": {
+          "odd_pcm": "rejected",
+          "missing_without_download": "rejected",
+          "wrong_wav_rate": "rejected",
+          "corrupted_artifact_hash": "rejected"
+        }
+      },
+      "clean_dataset": {
+        "cases": [
+          {
+            "case": "1-clean",
+            "pcm_sha256": "a5ac49916acae82f98205115e78d1999ae91ccd7d847577ee5e362dc7005843f",
+            "errors": 0,
+            "reference_chars": 13,
+            "elapsed_ms": 1498.12
+          },
+          {
+            "case": "2-clean",
+            "pcm_sha256": "bccf2e67e857b655f9af20f2bae7055a92e80509f7fe19d2e566ce75345619b0",
+            "errors": 0,
+            "reference_chars": 14,
+            "elapsed_ms": 1071.33
+          },
+          {
+            "case": "3-clean",
+            "pcm_sha256": "8f10281b024c348308e22b3893e108e272344f48d8401691661abcbe33ca38d6",
+            "errors": 0,
+            "reference_chars": 12,
+            "elapsed_ms": 987.65
+          },
+          {
+            "case": "4-clean",
+            "pcm_sha256": "7fbbee0e36e04a96e813be28577800029f3930a4430ffefb74e5334eba0ecd77",
+            "errors": 0,
+            "reference_chars": 22,
+            "elapsed_ms": 1138.46
+          },
+          {
+            "case": "5-clean",
+            "pcm_sha256": "f49fc324825755acea27a92c491a44e47c7d4158140c48ec54fa34f58bc3ca4b",
+            "errors": 0,
+            "reference_chars": 43,
+            "elapsed_ms": 1440.13
+          },
+          {
+            "case": "6-clean",
+            "pcm_sha256": "25f128a9646f13fc8fdd978ffb0009c44e4faa8ddf50e08fe1f0ed6320cfdb06",
+            "errors": 0,
+            "reference_chars": 11,
+            "elapsed_ms": 1184.63
+          }
+        ],
+        "errors": 0,
+        "reference_chars": 115,
+        "cer": 0,
+        "median_ms": 1161.545
+      },
+      "environment": "Windows AMD64 native MSVC",
+      "download": "curl.exe HTTPS"
+    }
+  ]
+}
